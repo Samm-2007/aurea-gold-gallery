@@ -1,0 +1,2 @@
+import {chromium} from '@playwright/test';
+const b=await chromium.launch();const p=await b.newPage({viewport:{width:1440,height:1000}});await p.goto('http://localhost:5173');await p.waitForFunction(()=>window.__showroom);for(const i of [6,7,8,9]){await p.locator(`[data-jewel="${i}"]`).click();await p.waitForFunction(()=>!window.__showroom.transitioning);await p.screenshot({path:`product-${i}.png`});await p.locator('#close-product').click();await p.waitForFunction(()=>!window.__showroom.transitioning);}await b.close();
